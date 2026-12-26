@@ -1,8 +1,8 @@
 # CodeAlpha Advanced Calculator
 
-A modern, accessible, portfolio-grade **Standard & Scientific Calculator Web Application** built with pure **HTML5**, **Advanced CSS3**, and **Vanilla JavaScript (ES6+)** — zero frameworks, zero `eval()`, zero backend required.
+A modern, accessible, portfolio-grade **Standard & Scientific Calculator Web Application** built with pure **HTML5**, **Advanced CSS3**, and **Vanilla JavaScript (ES6+)** â€” zero frameworks, zero `eval()`, zero backend required.
 
-Developed for the **CodeAlpha Frontend Development Internship (Task 2 – Build a Calculator)**.
+Developed for the **CodeAlpha Frontend Development Internship (Task 2 â€“ Build a Calculator)**.
 
 ---
 
@@ -19,7 +19,7 @@ CodeAlpha Advanced Calculator goes beyond a basic tutorial calculator by pairing
 
 ## Main Features
 
-- **Standard Mode**: Addition (`+`), subtraction (`−`), multiplication (`×`), division (`÷`), percentages (`%`), decimals, negative numbers, parentheses, square root (`√x`), square (`x²`), reciprocal (`1/x`), and sign toggle (`±`).
+- **Standard Mode**: Addition (`+`), subtraction (`âˆ’`), multiplication (`Ã—`), division (`Ã·`), percentages (`%`), decimals, negative numbers, parentheses, square root (`âˆšx`), square (`xÂ²`), reciprocal (`1/x`), and sign toggle (`Â±`).
 - **Live Expression & Preview**: Displays your full expression alongside a real-time evaluated preview before pressing `=`.
 - **Calculation History**: Stores up to 60 recent calculations in `localStorage`. Click any entry to reload it, delete individual entries, or clear all with a custom confirmation dialog.
 - **Persistent Settings**: Remembers your chosen theme, calculator mode, angle unit (`DEG`/`RAD`), decimal precision, and live preview preference.
@@ -28,64 +28,64 @@ CodeAlpha Advanced Calculator goes beyond a basic tutorial calculator by pairing
 ## Advanced Features
 
 - **Safe Shunting Yard Parser** (`js/parser.js`):
-  - Full operator precedence (`()`, `!`/`%`, `^`, unary `−`, `×`/`÷`/`mod`, `+`/`−`).
+  - Full operator precedence (`()`, `!`/`%`, `^`, unary `âˆ’`, `Ã—`/`Ã·`/`mod`, `+`/`âˆ’`).
   - Right-associative exponentiation (`2^3^2 = 512`).
   - Correct unary minus precedence (`-2^2 = -4`, `(-2)^2 = 4`, `2^-3 = 0.125`).
-  - Implicit multiplication (`2(3+4) = 14`, `(2+3)(4+5) = 45`, `2π`, `2sin(30)`).
-  - Floating-point noise cleanup (`0.1 + 0.2 = 0.3`, `cos(90°) = 0`).
+  - Implicit multiplication (`2(3+4) = 14`, `(2+3)(4+5) = 45`, `2Ï€`, `2sin(30)`).
+  - Floating-point noise cleanup (`0.1 + 0.2 = 0.3`, `cos(90Â°) = 0`).
   - Domain validation preventing `NaN`, `Infinity`, division by zero, negative square roots, invalid logs, tangent asymptotes, and factorial overflows.
-- **Scientific Calculator Mode**: `sin()`, `cos()`, `tan()`, `log()` (base 10), `ln()`, `sqrt()`, `abs()`, power (`xʸ`), factorial (`n!`), modulo (`mod`), constants `π` and `e`, plus `DEG`/`RAD` toggle.
+- **Scientific Calculator Mode**: `sin()`, `cos()`, `tan()`, `log()` (base 10), `ln()`, `sqrt()`, `abs()`, power (`xÊ¸`), factorial (`n!`), modulo (`mod`), constants `Ï€` and `e`, plus `DEG`/`RAD` toggle.
 - **Repeated Equals**: Pressing `=` repeatedly repeats the last binary operation (e.g., `5 + 2 = 7`, `= 9`, `= 11`).
 - **Three Glassmorphic Themes**: **Midnight** (default deep navy dark), **Cyber Aurora**, and **Light Frost**.
 - **Accessibility**: Semantic HTML, ARIA labels, `aria-live` result and error announcements, visible focus rings, icon + text errors, arrow-key keypad navigation, and `prefers-reduced-motion` support.
 
 ## Technologies Used
 
-- **HTML5** — Semantic structure and ARIA accessibility attributes.
-- **CSS3** — CSS Custom Properties (theming), Grid, Flexbox, glassmorphism (`backdrop-filter`), responsive media queries.
-- **Vanilla JavaScript (ES6+)** — Native ES modules, Shunting Yard parser, `localStorage` persistence.
-- **Node.js** *(optional, tests only)* — Zero-dependency automated test runner.
+- **HTML5** â€” Semantic structure and ARIA accessibility attributes.
+- **CSS3** â€” CSS Custom Properties (theming), Grid, Flexbox, glassmorphism (`backdrop-filter`), responsive media queries.
+- **Vanilla JavaScript (ES6+)** â€” Native ES modules, Shunting Yard parser, `localStorage` persistence.
+- **Node.js** *(optional, tests only)* â€” Zero-dependency automated test runner.
 
 ## Application Architecture
 
 ```
 index.html
-   └── js/app.js                # Entry point & event orchestration
-         ├── js/calculator.js   # Stateful expression & editing engine
-         │     ├── js/parser.js       # Tokenizer, Shunting Yard, RPN evaluator, formatter
-         │     └── js/scientific.js   # Trig, logs, factorial, DEG/RAD, domain guards
-         ├── js/history.js      # History CRUD & deduplication
-         ├── js/storage.js      # Safe localStorage wrapper with in-memory fallback
-         ├── js/keyboard.js     # Keyboard mapping, key flash & arrow navigation
-         └── js/ui.js           # Safe DOM rendering, modals, toasts, clipboard, themes
+   â””â”€â”€ js/app.js                # Entry point & event orchestration
+         â”œâ”€â”€ js/calculator.js   # Stateful expression & editing engine
+         â”‚     â”œâ”€â”€ js/parser.js       # Tokenizer, Shunting Yard, RPN evaluator, formatter
+         â”‚     â””â”€â”€ js/scientific.js   # Trig, logs, factorial, DEG/RAD, domain guards
+         â”œâ”€â”€ js/history.js      # History CRUD & deduplication
+         â”œâ”€â”€ js/storage.js      # Safe localStorage wrapper with in-memory fallback
+         â”œâ”€â”€ js/keyboard.js     # Keyboard mapping, key flash & arrow navigation
+         â””â”€â”€ js/ui.js           # Safe DOM rendering, modals, toasts, clipboard, themes
 ```
 
 ## Folder Structure
 
 ```
-CodeAlpha_Calculator/
-├── index.html
-├── css/
-│   ├── themes.css
-│   ├── style.css
-│   ├── calculator.css
-│   └── responsive.css
-├── js/
-│   ├── app.js
-│   ├── calculator.js
-│   ├── parser.js
-│   ├── scientific.js
-│   ├── history.js
-│   ├── storage.js
-│   ├── keyboard.js
-│   └── ui.js
-├── assets/
-│   └── icons/
-│       └── logo.svg
-├── tests/
-│   └── calculator-tests.js
-├── README.md
-└── .gitignore
+Task-2-Calculator/
+â”œâ”€â”€ index.html
+â”œâ”€â”€ css/
+â”‚   â”œâ”€â”€ themes.css
+â”‚   â”œâ”€â”€ style.css
+â”‚   â”œâ”€â”€ calculator.css
+â”‚   â””â”€â”€ responsive.css
+â”œâ”€â”€ js/
+â”‚   â”œâ”€â”€ app.js
+â”‚   â”œâ”€â”€ calculator.js
+â”‚   â”œâ”€â”€ parser.js
+â”‚   â”œâ”€â”€ scientific.js
+â”‚   â”œâ”€â”€ history.js
+â”‚   â”œâ”€â”€ storage.js
+â”‚   â”œâ”€â”€ keyboard.js
+â”‚   â””â”€â”€ ui.js
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ icons/
+â”‚       â””â”€â”€ logo.svg
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ calculator-tests.js
+â”œâ”€â”€ README.md
+â””â”€â”€ .gitignore
 ```
 
 ## Installation & Running Locally
@@ -94,8 +94,8 @@ Because the application uses native ES modules (`type="module"`), serve it over 
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/CodeAlpha_Calculator.git
-cd CodeAlpha_Calculator
+git clone https://github.com/<your-username>/Task-2-Calculator.git
+cd Task-2-Calculator
 
 # Option 1: Using Python
 python -m http.server 8000
@@ -108,7 +108,7 @@ Then open `http://localhost:8000` (or the URL printed in your terminal). You can
 
 ## Calculator Operation Guide
 
-- **Percentages (`%`)**: Postfix operator that divides the preceding number by 100 (e.g., `50% = 0.5`, `200 × 15% = 30`).
+- **Percentages (`%`)**: Postfix operator that divides the preceding number by 100 (e.g., `50% = 0.5`, `200 Ã— 15% = 30`).
 - **Modulo (`mod`)**: Available in Scientific mode for remainder division (e.g., `10 mod 3 = 1`).
 - **Angle Mode (`DEG` / `RAD`)**: Applies to `sin`, `cos`, and `tan`. Switch via the topbar pill or inside Settings.
 - **Restore Previous**: Click the muted previous expression above the main result, or click any saved item in the History panel.
@@ -118,7 +118,7 @@ Then open `http://localhost:8000` (or the URL printed in your terminal). You can
 
 | Key | Action |
 | --- | --- |
-| `0–9`, `.` | Enter digits and decimal point |
+| `0â€“9`, `.` | Enter digits and decimal point |
 | `+`, `-`, `*`, `/` | Basic arithmetic operators |
 | `Enter` or `=` | Evaluate expression |
 | `Backspace` / `Delete` | Remove last character or function token |
@@ -126,9 +126,9 @@ Then open `http://localhost:8000` (or the URL printed in your terminal). You can
 | `(`, `)` | Parentheses |
 | `^`, `%`, `!` | Power, percentage, factorial |
 | `s`, `c`, `t`, `l`, `n` | `sin(`, `cos(`, `tan(`, `log(`, `ln(` |
-| `p`, `e` | Constants `π` and `e` |
+| `p`, `e` | Constants `Ï€` and `e` |
 | `Ctrl+C` / `Cmd+C` | Copy current result |
-| `↑` `↓` `←` `→` | Navigate between keypad buttons |
+| `â†‘` `â†“` `â†` `â†’` | Navigate between keypad buttons |
 | `?` | Open keyboard shortcuts modal |
 
 ## Screenshots
@@ -153,16 +153,16 @@ git init
 git add .
 git commit -m "feat: build CodeAlpha Advanced Calculator web application"
 git branch -M main
-git remote add origin https://github.com/<your-username>/CodeAlpha_Calculator.git
+git remote add origin https://github.com/<your-username>/Task-2-Calculator.git
 git push -u origin main
 ```
 
 To deploy on **GitHub Pages**:
 1. Open your repository on GitHub.
-2. Go to **Settings → Pages**.
+2. Go to **Settings â†’ Pages**.
 3. Under **Build and deployment**, select **Deploy from a branch**.
 4. Choose branch `main` and folder `/ (root)`, then click **Save**.
-5. Because all asset paths are relative (`./css/...`, `./js/...`, `./assets/...`), the site works immediately at `https://<your-username>.github.io/CodeAlpha_Calculator/`.
+5. Because all asset paths are relative (`./css/...`, `./js/...`, `./assets/...`), the site works immediately at `https://<your-username>.github.io/Task-2-Calculator/`.
 
 ## Future Improvements
 
@@ -173,4 +173,4 @@ To deploy on **GitHub Pages**:
 
 ## Acknowledgement
 
-Developed as **Task 2 – Build a Calculator** for the **CodeAlpha Frontend Development Internship**.
+Developed as **Task 2 â€“ Build a Calculator** for the **CodeAlpha Frontend Development Internship**.
