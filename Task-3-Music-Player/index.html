@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURORA — Beyond The Sound | Immersive Music Player</title>
+  <meta
+    name="description"
+    content="AURORA — Beyond The Sound. Feel every frequency with real HTML Audio playback, Web Audio API sound-reactive visualizations, and 3D spatial aesthetics."
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+</head>
+<body>
+  <!-- Dynamic Album Ambient Backdrop & Subtle 3D Particle Field -->
+  <div id="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-a"></div>
+    <div class="ambient-orb ambient-orb-b"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <canvas id="hero-three-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero-section" class="brand" aria-label="AURORA Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 21C9 12 12.5 8 16 8C19.5 8 23 12 27 21" stroke="url(#navGrad)" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M9.5 24L16 7L22.5 24" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 19H20" stroke="#55D6FF" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="navGrad" x1="5" y1="8" x2="27" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#55D6FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AURORA</span>
+          <span class="brand-sub">BEYOND THE SOUND</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#player-section" class="nav-link">Player</a>
+        <a href="#visualizer-section" class="nav-link">Visualizer</a>
+        <a href="#playlist-section" class="nav-link">Playlist</a>
+        <a href="#discovery-section" class="nav-link">Discovery</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost btn-sm" id="btn-jump-search" title="Search tracks (/)">
+          <i data-lucide="search"></i>
+          <span class="hide-mobile">Search</span>
+        </button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-open-credits" title="Audio Sources & Licenses">
+          <i data-lucide="shield-check"></i>
+          <span class="hide-tablet">Credits</span>
+        </button>
+        <button type="button" class="btn-aurora btn-sm" id="btn-top-immersive" title="Immersive Full-Screen Mode (F)">
+          <i data-lucide="maximize-2"></i>
+          <span class="hide-mobile">Immersive</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <a href="#player-section" class="mobile-nav-link">Main Player</a>
+      <a href="#visualizer-section" class="mobile-nav-link">Audio Visualizer</a>
+      <a href="#playlist-section" class="mobile-nav-link">Playlist & Queue</a>
+      <a href="#discovery-section" class="mobile-nav-link">Music Discovery</a>
+      <button type="button" class="mobile-nav-link mobile-credits-trigger" id="btn-mobile-credits">Audio Licensing & Credits</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Cinematic Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>SPATIAL AUDIO STUDIO · WEB AUDIO ENGINE</span>
+          </div>
+          <h1 class="hero-title">
+            Feel every <span class="text-gradient">frequency.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Step into a universe where sound becomes an experience. Real studio-synthesized audio, reactive spectral light, and curated sonic atmospheres.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-aurora btn-lg" id="btn-hero-play">
+              <i data-lucide="play"></i>
+              <span>Start Listening</span>
+            </button>
+            <a href="#discovery-section" class="btn-glass btn-lg" id="btn-explore-music">
+              <i data-lucide="compass"></i>
+              <span>Explore Music</span>
+            </a>
+          </div>
+          <div class="hero-metrics" aria-label="Platform capabilities">
+            <div class="metric-item">
+              <span class="metric-value">12</span>
+              <span class="metric-label">Original Stereo Tracks</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">FFT</span>
+              <span class="metric-label">Real-Time Spectrum</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">6</span>
+              <span class="metric-label">Sonic Mood Worlds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Mouse-Responsive Floating Artwork Stage -->
+        <div class="hero-stage" id="hero-parallax-stage">
+          <div class="hero-aura-ring" aria-hidden="true"></div>
+          <div class="hero-card-3d" id="hero-card-3d">
+            <div class="hero-card-glare" aria-hidden="true"></div>
+            <img
+              id="hero-artwork"
+              src=""
+              alt="Featured album artwork"
+              class="hero-artwork-img"
+            />
+            <div class="hero-card-caption">
+              <div>
+                <span class="hero-card-kicker" id="hero-card-mood">NIGHT DRIVE</span>
+                <strong class="hero-card-title" id="hero-card-title">Midnight Horizon</strong>
+                <span class="hero-card-artist" id="hero-card-artist">Kaelen Voss</span>
+              </div>
+              <button type="button" class="btn-icon hero-card-play" id="btn-hero-card-toggle" aria-label="Play or pause current track">
+                <i data-lucide="play"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#player-section" class="scroll-indicator" aria-label="Scroll to music player">
+        <span>Enter Studio</span>
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Main Music Player & Sound-Reactive Visualizer Studio -->
+    <section class="studio-section" id="player-section" aria-label="Music Player and Visualizer">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">AUDIO ENGINE & VISUALIZER</span>
+            <h2 class="section-title">Sound Deck</h2>
+          </div>
+          <div class="section-meta-pill" id="audio-engine-badge">
+            <span class="status-dot" id="playback-status-dot"></span>
+            <span id="playback-status-label">READY</span>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left: Main Music Player Card -->
+          <article class="glass-panel player-deck" aria-label="Main Music Player">
+            <div class="player-top-bar">
+              <div class="player-source-pill">
+                <i data-lucide="disc-3"></i>
+                <span id="active-playlist-label">All Tracks</span>
+              </div>
+              <div class="player-top-actions">
+                <button type="button" class="btn-icon" id="btn-favorite" aria-label="Toggle favourite track" aria-pressed="false" title="Favourite (L)">
+                  <i data-lucide="heart"></i>
+                </button>
+                <button type="button" class="btn-icon" id="btn-immersive" aria-label="Enter immersive full-screen mode" title="Immersive Mode (F)">
+                  <i data-lucide="maximize-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Artwork & Track Identity -->
+            <div class="player-identity">
+              <div class="player-artwork-wrap" id="player-artwork-wrap">
+                <div class="artwork-aurora-halo" aria-hidden="true"></div>
+                <div class="artwork-vinyl-ring" aria-hidden="true"></div>
+                <img
+                  id="player-artwork"
+                  src=""
+                  alt="Current track album artwork"
+                  class="player-artwork"
+                />
+                <div class="artwork-state-badge" id="artwork-state-badge">PAUSED</div>
+              </div>
+
+              <div class="player-meta">
+                <div class="player-tags" id="player-tags">
+                  <span class="tag-chip tag-mood" id="player-mood">Night Drive</span>
+                  <span class="tag-chip tag-genre" id="player-genre">Synthwave Ambient</span>
+                  <span class="tag-chip tag-bpm" id="player-bpm">108 BPM</span>
+                </div>
+                <h3 class="player-title" id="player-title">Midnight Horizon</h3>
+                <p class="player-artist" id="player-artist">Kaelen Voss</p>
+                <p class="player-album" id="player-album">Album: Obsidian Reverie</p>
+                <button type="button" class="license-micro-btn" id="btn-track-license">
+                  <i data-lucide="info"></i>
+                  <span id="player-license-short">Original CC0 Audio · View Attribution</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Graceful Audio Error State -->
+            <div class="audio-error-banner" id="audio-error-banner" role="alert" hidden>
+              <div class="error-copy">
+                <i data-lucide="alert-triangle"></i>
+                <div>
+                  <strong>Audio Source Unavailable</strong>
+                  <p id="audio-error-message">Unable to load this track.</p>
+                </div>
+              </div>
+              <div class="error-actions">
+                <button type="button" class="btn-glass btn-xs" id="btn-retry-audio">Retry</button>
+                <button type="button" class="btn-aurora btn-xs" id="btn-error-next">Next Track</button>
+              </div>
+            </div>
+
+            <!-- Interactive Progress & Time -->
+            <div class="progress-section">
+              <div class="time-readout">
+                <span id="current-time" aria-label="Current playback time">0:00</span>
+                <span id="remaining-time" class="time-remaining" aria-label="Remaining time">-0:00</span>
+                <span id="total-duration" aria-label="Total track duration">0:00</span>
+              </div>
+
+              <div
+                class="progress-track"
+                id="progress-track"
+                role="slider"
+                tabindex="0"
+                aria-label="Seek track position"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="progress-buffered" id="progress-buffered"></div>
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-thumb" id="progress-thumb"></div>
+                <div class="seek-tooltip" id="seek-tooltip" aria-hidden="true">0:00</div>
+              </div>
+            </div>
+
+            <!-- Primary Transport Controls -->
+            <div class="transport-controls" role="group" aria-label="Playback controls">
+              <button
+                type="button"
+                class="btn-control btn-secondary"
+                id="btn-shuffle"
+                aria-label="Toggle shuffle"
+                aria-pressed="false"
+                title="Shuffle (S)"
+              >
+                <i data-lucide="shuffle"></i>
+                <span class="control-indicator"></span>
+              </button>
+
+              <button
+                type="button"
+                class="btn-control btn-nav"
+                id="btn-prev"
+                aria-label="Previous track"
+                title="Previous (P)"
+              >
+                <i data-lucide="skip-back"></i>
+              </button>
+
+              <button
+                type="button"
+                class="btn-control btn-play-main"
+                id="btn-play-pause"
+                aria-label="Play"
+                aria-pressed="false"
+                title="Play / Pause (Space)"
+              >
+                <span class="play-icon-wrap" id="play-pause-icon">
+                  <i data-lucide="play"></i>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="btn-control btn-nav"
+                id="btn-next"
+                aria-label="Next track"
+                title="Next (N)"
+              >
+                <i data-lucide="skip-forward"></i>
+              </button>
+
+              <button
+                type="button"
+                class="btn-control btn-secondary"
+                id="btn-repeat"
+                aria-label="Cycle repeat mode: off"
+                data-mode="none"
+                title="Repeat (R)"
+              >
+                <i data-lucide="repeat"></i>
+                <span class="repeat-one-badge" id="repeat-one-badge" hidden>1</span>
+                <span class="control-indicator"></span>
+              </button>
+            </div>
+
+            <!-- Volume & Shortcuts Footer -->
+            <div class="player-footer-bar">
+              <div class="volume-control" role="group" aria-label="Volume controls">
+                <button
+                  type="button"
+                  class="btn-icon btn-mute"
+                  id="btn-mute"
+                  aria-label="Mute or unmute"
+                  aria-pressed="false"
+                  title="Mute / Unmute (M)"
+                >
+                  <i data-lucide="volume-2"></i>
+                </button>
+                <input
+                  type="range"
+                  id="volume-slider"
+                  class="volume-slider"
+                  min="0"
+                  max="100"
+                  value="80"
+                  aria-label="Volume"
+                />
+                <span class="volume-value" id="volume-value">80%</span>
+              </div>
+
+              <div class="shortcut-hints" aria-label="Keyboard shortcuts">
+                <span><kbd>Space</kbd> Play</span>
+                <span><kbd>←</kbd><kbd>→</kbd> Seek</span>
+                <span><kbd>M</kbd> Mute</span>
+                <span><kbd>F</kbd> Immersive</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Real-Time Web Audio Visualizer -->
+          <section class="glass-panel visualizer-panel" id="visualizer-section" aria-label="Sound-Reactive Audio Visualizer">
+            <div class="visualizer-header">
+              <div>
+                <span class="section-kicker">WEB AUDIO ANALYSER</span>
+                <h3 class="visualizer-title">Frequency Field</h3>
+              </div>
+              <div class="visualizer-modes" role="tablist" aria-label="Visualizer modes">
+                <button type="button" class="vis-mode-btn is-active" data-vis-mode="spectrum" role="tab" aria-selected="true">Spectrum</button>
+                <button type="button" class="vis-mode-btn" data-vis-mode="waveform" role="tab" aria-selected="false">Waveform</button>
+                <button type="button" class="vis-mode-btn" data-vis-mode="orbital" role="tab" aria-selected="false">Orbital</button>
+              </div>
+            </div>
+
+            <div class="visualizer-stage" id="visualizer-stage">
+              <canvas id="visualizer-canvas" aria-label="Real-time audio frequency visualization"></canvas>
+              <div class="visualizer-idle-hint" id="visualizer-idle-hint">
+                <i data-lucide="activity"></i>
+                <span>Press Play to activate live Web Audio frequency analysis</span>
+              </div>
+            </div>
+
+            <div class="telemetry-row" aria-label="Live frequency telemetry">
+              <div class="telemetry-card">
+                <span class="telemetry-label">Bass (20–250 Hz)</span>
+                <div class="telemetry-bar-track"><div class="telemetry-bar-fill bass" id="meter-bass"></div></div>
+                <span class="telemetry-pct" id="meter-bass-val">0%</span>
+              </div>
+              <div class="telemetry-card">
+                <span class="telemetry-label">Mids (250–4k Hz)</span>
+                <div class="telemetry-bar-track"><div class="telemetry-bar-fill mid" id="meter-mid"></div></div>
+                <span class="telemetry-pct" id="meter-mid-val">0%</span>
+              </div>
+              <div class="telemetry-card">
+                <span class="telemetry-label">Treble (4k–16k Hz)</span>
+                <div class="telemetry-bar-track"><div class="telemetry-bar-fill treble" id="meter-treble"></div></div>
+                <span class="telemetry-pct" id="meter-treble-val">0%</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playlist & Queue System -->
+    <section class="playlist-section" id="playlist-section" aria-label="Playlist and Queue">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CURATED TRACKLIST & QUEUE</span>
+            <h2 class="section-title">Sonic Library</h2>
+          </div>
+
+          <div class="playlist-search-wrap">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="search"
+              id="playlist-search"
+              class="search-input"
+              placeholder="Search title, artist, mood..."
+              aria-label="Search playlist by title, artist, or mood"
+            />
+            <button type="button" class="btn-icon search-clear-btn" id="btn-clear-search" aria-label="Clear search" hidden>
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Playlist Switcher Tabs -->
+        <div class="playlist-controls-bar">
+          <div class="playlist-tabs" id="playlist-tabs" role="tablist" aria-label="Playlist views">
+            <button type="button" class="playlist-tab is-active" data-playlist="all" role="tab" aria-selected="true">All Tracks</button>
+            <button type="button" class="playlist-tab" data-playlist="favorites" role="tab" aria-selected="false">
+              Favourites <span class="tab-count" id="fav-count-badge">0</span>
+            </button>
+            <button type="button" class="playlist-tab" data-playlist="recent" role="tab" aria-selected="false">Recently Played</button>
+            <button type="button" class="playlist-tab" data-playlist="Obsidian Nocturne" role="tab" aria-selected="false">Obsidian Nocturne</button>
+            <button type="button" class="playlist-tab" data-playlist="Solar Drift" role="tab" aria-selected="false">Solar Drift</button>
+            <button type="button" class="playlist-tab" data-playlist="Kinetic Pulse" role="tab" aria-selected="false">Kinetic Pulse</button>
+            <button type="button" class="playlist-tab" data-playlist="Deep Horizon" role="tab" aria-selected="false">Deep Horizon</button>
+          </div>
+
+          <div class="library-stats">
+            <span id="visible-track-count">12 tracks</span>
+          </div>
+        </div>
+
+        <div class="library-workspace">
+          <!-- Track List Table -->
+          <div class="glass-panel tracklist-panel">
+            <div class="tracklist-head" aria-hidden="true">
+              <span>#</span>
+              <span>Track</span>
+              <span class="col-album">Album & Mood</span>
+              <span class="col-duration">Duration</span>
+              <span class="col-actions">Actions</span>
+            </div>
+            <ul class="tracklist" id="playlist-list" role="listbox" aria-label="Playlist tracks"></ul>
+            <div class="empty-state" id="playlist-empty" hidden>
+              <i data-lucide="music-2"></i>
+              <p id="playlist-empty-text">No tracks matched your current filter.</p>
+              <button type="button" class="btn-glass btn-sm" id="btn-reset-filters">Show All Tracks</button>
+            </div>
+          </div>
+
+          <!-- Up Next Queue Drawer -->
+          <aside class="glass-panel queue-panel" aria-label="Up Next Queue">
+            <div class="queue-header">
+              <div>
+                <span class="section-kicker">PLAYBACK ORDER</span>
+                <h3 class="queue-title">Up Next</h3>
+              </div>
+              <button type="button" class="btn-ghost btn-xs" id="btn-clear-queue" title="Clear custom queued tracks">Clear Custom</button>
+            </div>
+            <ul class="queue-list" id="queue-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Discovery & Mood Explorer -->
+    <section class="discovery-section" id="discovery-section" aria-label="Music Discovery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">EXPLORE UNIVERSES</span>
+            <h2 class="section-title">Music Discovery</h2>
+          </div>
+          <div class="collection-tabs" id="collection-tabs" role="tablist" aria-label="Discovery collections">
+            <button type="button" class="collection-tab is-active" data-collection="featured" role="tab" aria-selected="true">Featured Tracks</button>
+            <button type="button" class="collection-tab" data-collection="recent" role="tab" aria-selected="false">Recently Added</button>
+            <button type="button" class="collection-tab" data-collection="trending" role="tab" aria-selected="false">Trending Sounds</button>
+            <button type="button" class="collection-tab" data-collection="playlists" role="tab" aria-selected="false">Recommended Playlists</button>
+          </div>
+        </div>
+
+        <!-- Mood Filter Categories -->
+        <div class="mood-bar" role="group" aria-label="Filter discovery by mood">
+          <button type="button" class="mood-pill is-active" data-mood="All">All Moods</button>
+          <button type="button" class="mood-pill" data-mood="Dream">Dream</button>
+          <button type="button" class="mood-pill" data-mood="Focus">Focus</button>
+          <button type="button" class="mood-pill" data-mood="Energy">Energy</button>
+          <button type="button" class="mood-pill" data-mood="Chill">Chill</button>
+          <button type="button" class="mood-pill" data-mood="Cinematic">Cinematic</button>
+          <button type="button" class="mood-pill" data-mood="Night Drive">Night Drive</button>
+        </div>
+
+        <!-- Discovery Grid -->
+        <div class="discovery-grid" id="discovery-grid"></div>
+
+        <!-- Recently Played Shelf -->
+        <div class="recently-played-block" id="recently-played-section">
+          <div class="subsection-header">
+            <h3 class="subsection-title">Recently Played</h3>
+            <span class="subsection-note">Synced locally in your browser</span>
+          </div>
+          <div class="recent-strip" id="recently-played-strip"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>AURORA — BEYOND THE SOUND</strong>
+        <p>CodeAlpha Frontend Development Internship · Task 4 Submission · Real HTML Audio & Web Audio API Studio.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="btn-ghost btn-sm" id="btn-footer-credits">Audio Licensing & Attribution</button>
+        <a href="#hero-section" class="btn-ghost btn-sm">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Compact Sticky Mini-Player -->
+  <aside class="mini-player" id="mini-player" aria-label="Compact Mini Player" hidden>
+    <div class="mini-progress-track" aria-hidden="true">
+      <div class="mini-progress-fill" id="mini-progress-fill"></div>
+    </div>
+    <div class="mini-player-inner">
+      <div class="mini-meta" id="mini-open-player" role="button" tabindex="0" title="Scroll to full player">
+        <img id="mini-artwork" src="" alt="Current track artwork" class="mini-artwork" />
+        <div class="mini-text">
+          <strong id="mini-title">Midnight Horizon</strong>
+          <span id="mini-artist">Kaelen Voss</span>
+        </div>
+      </div>
+
+      <div class="mini-controls">
+        <button type="button" class="btn-icon" id="mini-prev" aria-label="Previous track">
+          <i data-lucide="skip-back"></i>
+        </button>
+        <button type="button" class="btn-aurora btn-icon-round" id="mini-play-pause" aria-label="Play or pause">
+          <i data-lucide="play"></i>
+        </button>
+        <button type="button" class="btn-icon" id="mini-next" aria-label="Next track">
+          <i data-lucide="skip-forward"></i>
+        </button>
+        <button type="button" class="btn-icon hide-mobile" id="mini-mute" aria-label="Mute or unmute">
+          <i data-lucide="volume-2"></i>
+        </button>
+        <button type="button" class="btn-icon" id="mini-immersive" aria-label="Open immersive mode" title="Immersive Mode">
+          <i data-lucide="maximize-2"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Immersive Full-Screen Mode Overlay -->
+  <section class="immersive-overlay" id="immersive-overlay" aria-label="Immersive Full-Screen Player" hidden>
+    <canvas id="immersive-three-canvas" aria-hidden="true"></canvas>
+    <div class="immersive-backdrop" aria-hidden="true"></div>
+
+    <div class="immersive-shell">
+      <header class="immersive-topbar">
+        <div class="immersive-brand">
+          <span class="pulse-dot"></span>
+          <span>AURORA · IMMERSIVE FREQUENCY</span>
+        </div>
+        <button type="button" class="btn-glass btn-sm" id="btn-close-immersive" aria-label="Exit immersive mode (Esc)">
+          <i data-lucide="minimize-2"></i>
+          <span>Exit Immersive</span>
+        </button>
+      </header>
+
+      <div class="immersive-center">
+        <div class="immersive-art-stage">
+          <div class="immersive-halo" id="immersive-halo" aria-hidden="true"></div>
+          <img id="immersive-artwork" src="" alt="Immersive track artwork" class="immersive-artwork" />
+        </div>
+        <div class="immersive-track-info">
+          <span class="tag-chip tag-mood" id="immersive-mood">Night Drive</span>
+          <h2 class="immersive-title" id="immersive-title">Midnight Horizon</h2>
+          <p class="immersive-artist" id="immersive-artist">Kaelen Voss — Obsidian Reverie</p>
+        </div>
+      </div>
+
+      <footer class="immersive-hud">
+        <div class="immersive-progress-row">
+          <span id="immersive-current-time">0:00</span>
+          <div class="progress-track immersive-progress-track" id="immersive-progress-track" role="slider" tabindex="0" aria-label="Seek in immersive mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="immersive-progress-fill"></div>
+            <div class="progress-thumb" id="immersive-progress-thumb"></div>
+          </div>
+          <span id="immersive-total-duration">0:00</span>
+        </div>
+
+        <div class="immersive-controls-row">
+          <button type="button" class="btn-control btn-secondary" id="immersive-shuffle" aria-label="Toggle shuffle">
+            <i data-lucide="shuffle"></i>
+          </button>
+          <button type="button" class="btn-control btn-nav" id="immersive-prev" aria-label="Previous track">
+            <i data-lucide="skip-back"></i>
+          </button>
+          <button type="button" class="btn-control btn-play-main" id="immersive-play-pause" aria-label="Play or pause">
+            <span id="immersive-play-icon"><i data-lucide="play"></i></span>
+          </button>
+          <button type="button" class="btn-control btn-nav" id="immersive-next" aria-label="Next track">
+            <i data-lucide="skip-forward"></i>
+          </button>
+          <button type="button" class="btn-control btn-secondary" id="immersive-repeat" aria-label="Cycle repeat mode">
+            <i data-lucide="repeat"></i>
+          </button>
+          <button type="button" class="btn-control btn-secondary" id="immersive-favorite" aria-label="Toggle favourite">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Audio Licensing & Attribution Modal -->
+  <div class="modal-backdrop" id="license-modal" role="dialog" aria-modal="true" aria-labelledby="license-modal-title" hidden>
+    <div class="glass-panel modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">VERIFIED AUDIO SOURCES</span>
+          <h2 id="license-modal-title">Audio Licensing & Attribution</h2>
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Close licensing modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p class="modal-intro">
+        Every audio track in AURORA is an original stereo synthesis composition created specifically for this project and bundled locally as a standard MP3 recording under CC0 1.0 Universal (Public Domain Dedication) with zero third-party copyright restrictions or cross-origin playback barriers.
+      </p>
+      <div class="license-list" id="license-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

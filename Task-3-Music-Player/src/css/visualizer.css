@@ -1,0 +1,281 @@
+/* ==========================================================================
+   AURORA — Web Audio Visualizer & Immersive Full-Screen Mode
+   ========================================================================== */
+
+.visualizer-panel {
+  padding: 1.45rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.visualizer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.visualizer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.visualizer-modes {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.vis-mode-btn {
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.vis-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.vis-mode-btn.is-active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.75), rgba(85, 214, 255, 0.5));
+  color: #fff;
+}
+
+.visualizer-stage {
+  position: relative;
+  width: 100%;
+  height: 315px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 16, 38, 0.85), rgba(7, 7, 12, 0.96));
+  border: 1px solid rgba(183, 160, 255, 0.16);
+}
+
+#visualizer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.visualizer-idle-hint {
+  position: absolute;
+  inset: auto 1rem 0.9rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: rgba(8, 8, 13, 0.72);
+  border: 1px solid rgba(183, 160, 255, 0.18);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.visualizer-idle-hint svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-ice);
+}
+
+body.is-playing .visualizer-idle-hint {
+  opacity: 0;
+}
+
+/* Real-time FFT Telemetry */
+.telemetry-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.telemetry-card {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.telemetry-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.telemetry-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 0.32rem;
+}
+
+.telemetry-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 60ms linear;
+}
+
+.telemetry-bar-fill.bass {
+  background: linear-gradient(90deg, var(--accent-violet), #a855f7);
+}
+
+.telemetry-bar-fill.mid {
+  background: linear-gradient(90deg, var(--accent-lavender), var(--accent-ice));
+}
+
+.telemetry-bar-fill.treble {
+  background: linear-gradient(90deg, var(--accent-ice), #f4f3fa);
+}
+
+.telemetry-pct {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Immersive Full-Screen Mode */
+.immersive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: #06060b;
+  overflow: hidden;
+}
+
+#immersive-three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.immersive-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--track-glow-a) 22%, transparent), rgba(6, 6, 11, 0.78) 70%);
+  pointer-events: none;
+}
+
+.immersive-shell {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.immersive-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.immersive-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-lavender);
+}
+
+.immersive-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.immersive-art-stage {
+  position: relative;
+  width: min(280px, 52vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.immersive-halo {
+  position: absolute;
+  inset: -20px;
+  border-radius: 34px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--track-glow-a) 55%, transparent), color-mix(in srgb, var(--track-glow-b) 35%, transparent), transparent 72%);
+  filter: blur(28px);
+  transition: transform 80ms linear;
+}
+
+.immersive-artwork {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  object-fit: cover;
+  border: 1px solid rgba(183, 160, 255, 0.35);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
+}
+
+.immersive-title {
+  margin: 0.45rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+}
+
+.immersive-artist {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+}
+
+.immersive-hud {
+  width: min(680px, 100%);
+  margin-inline: auto;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: rgba(12, 12, 24, 0.72);
+  border: 1px solid rgba(183, 160, 255, 0.2);
+  backdrop-filter: blur(20px);
+}
+
+.immersive-progress-row {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.immersive-progress-row span:last-child {
+  text-align: right;
+}
+
+.immersive-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
